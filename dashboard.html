@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Property Insights · In Black & White</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+<link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body class="dashboard-body">
+
+<!-- ==========================================================
+     HEADER
+     ========================================================== -->
+<header class="site-header">
+  <div class="container">
+    <div class="header-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-mark">
+          <span class="sq"></span>
+          <span class="sq white"></span>
+        </span>
+        In Black &amp; White
+        <span class="brand-sub">Insights</span>
+      </a>
+
+      <nav class="nav-primary">
+        <a href="#">Listings</a>
+        <a href="#">Leads</a>
+        <a href="#" class="active">Insights</a>
+        <a href="#">Settings</a>
+      </nav>
+
+      <div class="header-actions">
+        <div class="last-sync">Last synced 2 min ago</div>
+        <div class="user-chip">AM</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ==========================================================
+     PAGE HEAD
+     ========================================================== -->
+<div class="dash-head">
+  <div class="container">
+    <nav class="breadcrumb-list">
+      <a href="index.html">Home</a>
+      <span class="sep">/</span>
+      <a href="#">Insights</a>
+      <span class="sep">/</span>
+      <span class="current">Yorkville · BW-YV-0142</span>
+    </nav>
+
+    <div class="dash-title-row">
+      <div>
+        <h1>Modern 2BR + Den in Yorkville</h1>
+        <div class="dash-sub">
+          <span>155 Yorkville Ave, Toronto</span>
+          <span class="dot-sep">·</span>
+          <span>Listed 12 days ago</span>
+          <span class="dot-sep">·</span>
+          <span class="status-tag status-live"><span class="status-dot"></span>Live</span>
+        </div>
+      </div>
+      <div class="dash-actions">
+        <a href="index.html" class="btn btn-outline">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M17 7l-10 10M7 7h10v10"/>
+          </svg>
+          View listing
+        </a>
+        <a href="#" class="btn btn-dark">Export report</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==========================================================
+     KPI ROW
+     ========================================================== -->
+<section class="kpi-row-area">
+  <div class="container">
+    <div class="kpi-row">
+      <div class="kpi-card">
+        <div class="kpi-label">Unique Visitors</div>
+        <div class="kpi-value">342</div>
+        <div class="kpi-delta up">+18% <span>vs last week</span></div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Avg Time in Tour</div>
+        <div class="kpi-value">4:32</div>
+        <div class="kpi-delta up">+42s <span>vs listing average</span></div>
+      </div>
+      <div class="kpi-card kpi-hot">
+        <div class="kpi-label">Hot Leads</div>
+        <div class="kpi-value">18</div>
+        <div class="kpi-delta up">+6 <span>this week</span></div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Conversion Rate</div>
+        <div class="kpi-value">5.3%</div>
+        <div class="kpi-delta up">+1.1pp <span>vs photos-only</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==========================================================
+     MAIN GRID: HEATMAP + ZONES + LEADS
+     ========================================================== -->
+<section class="dash-main">
+  <div class="container">
+    <div class="dash-grid">
+
+      <!-- LEFT COLUMN -->
+      <div class="dash-left">
+
+        <!-- Zone Heatmap -->
+        <div class="dash-card">
+          <div class="dash-card-head">
+            <div>
+              <h3>Zone Heatmap</h3>
+              <p class="dash-card-sub">Where visitors spend the most time inside the tour</p>
+            </div>
+            <div class="dash-range">
+              <button class="range-btn">24h</button>
+              <button class="range-btn active">7d</button>
+              <button class="range-btn">30d</button>
+            </div>
+          </div>
+
+          <div class="heatmap-wrap">
+            <svg viewBox="0 0 560 340" class="heatmap" xmlns="http://www.w3.org/2000/svg">
+              <!-- Base floorplan -->
+              <rect x="20" y="20" width="520" height="300" rx="8" fill="#f7f9f9" stroke="#dbe3e5" stroke-width="1.5"/>
+              <!-- Interior walls -->
+              <line x1="260" y1="20"  x2="260" y2="170" stroke="#c9d3d5" stroke-width="2"/>
+              <line x1="260" y1="170" x2="540" y2="170" stroke="#c9d3d5" stroke-width="2"/>
+              <line x1="380" y1="20"  x2="380" y2="170" stroke="#c9d3d5" stroke-width="2"/>
+              <line x1="20"  y1="220" x2="260" y2="220" stroke="#c9d3d5" stroke-width="2"/>
+              <line x1="150" y1="220" x2="150" y2="320" stroke="#c9d3d5" stroke-width="2"/>
+
+              <!-- Heat blobs (dwell hotspots). Darker = hotter. -->
+              <circle cx="130" cy="120" r="80" fill="#FF5A3C" opacity="0.55"/>
+              <circle cx="130" cy="120" r="45" fill="#FF5A3C" opacity="0.35"/>
+
+              <circle cx="330" cy="100" r="60" fill="#FF5A3C" opacity="0.38"/>
+              <circle cx="330" cy="100" r="30" fill="#FF5A3C" opacity="0.3"/>
+
+              <circle cx="450" cy="90" r="45" fill="#FF5A3C" opacity="0.22"/>
+
+              <circle cx="200" cy="270" r="55" fill="#FF5A3C" opacity="0.42"/>
+              <circle cx="200" cy="270" r="26" fill="#FF5A3C" opacity="0.3"/>
+
+              <circle cx="70"  cy="270" r="30" fill="#FF5A3C" opacity="0.15"/>
+
+              <circle cx="450" cy="270" r="35" fill="#FF5A3C" opacity="0.2"/>
+
+              <!-- Room labels -->
+              <g font-family="Poppins, sans-serif" font-size="11" font-weight="600" fill="#071c1f">
+                <text x="130" y="125" text-anchor="middle">Living &amp; Dining</text>
+                <text x="330" y="105" text-anchor="middle">Kitchen</text>
+                <text x="450" y="95"  text-anchor="middle">Balcony</text>
+                <text x="200" y="275" text-anchor="middle">Primary Suite</text>
+                <text x="70"  y="275" text-anchor="middle">Bath</text>
+                <text x="450" y="275" text-anchor="middle">Den</text>
+              </g>
+
+              <!-- Room area micro-labels -->
+              <g font-family="Nunito Sans, sans-serif" font-size="10" fill="#5C727D">
+                <text x="130" y="140" text-anchor="middle">234 sqft</text>
+                <text x="330" y="120" text-anchor="middle">120 sqft</text>
+                <text x="200" y="290" text-anchor="middle">168 sqft</text>
+              </g>
+            </svg>
+
+            <div class="heatmap-legend">
+              <span>Colder</span>
+              <div class="legend-gradient"></div>
+              <span>Hotter</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Top zones by dwell -->
+        <div class="dash-card">
+          <div class="dash-card-head">
+            <div>
+              <h3>Top Zones by Dwell Time</h3>
+              <p class="dash-card-sub">Average seconds spent per visitor</p>
+            </div>
+          </div>
+
+          <ul class="bar-list">
+            <li>
+              <div class="bar-label">Living &amp; Dining</div>
+              <div class="bar-track"><div class="bar-fill" style="width: 88%"></div></div>
+              <div class="bar-value">2:14</div>
+            </li>
+            <li>
+              <div class="bar-label">Kitchen</div>
+              <div class="bar-track"><div class="bar-fill" style="width: 74%"></div></div>
+              <div class="bar-value">1:52</div>
+            </li>
+            <li>
+              <div class="bar-label">Primary Suite</div>
+              <div class="bar-track"><div class="bar-fill" style="width: 42%"></div></div>
+              <div class="bar-value">1:08</div>
+            </li>
+            <li>
+              <div class="bar-label">Balcony</div>
+              <div class="bar-track"><div class="bar-fill" style="width: 34%"></div></div>
+              <div class="bar-value">0:52</div>
+            </li>
+            <li>
+              <div class="bar-label">Den / Office</div>
+              <div class="bar-track"><div class="bar-fill" style="width: 22%"></div></div>
+              <div class="bar-value">0:36</div>
+            </li>
+            <li>
+              <div class="bar-label">Bathroom</div>
+              <div class="bar-track"><div class="bar-fill" style="width: 12%"></div></div>
+              <div class="bar-value">0:18</div>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Traffic sources -->
+        <div class="dash-card">
+          <div class="dash-card-head">
+            <div>
+              <h3>Traffic Sources</h3>
+              <p class="dash-card-sub">Where the 342 visitors came from</p>
+            </div>
+          </div>
+          <div class="source-grid">
+            <div class="source-item">
+              <div class="source-name">Instagram Ad</div>
+              <div class="source-count">142</div>
+              <div class="source-conv">6.3% converted</div>
+            </div>
+            <div class="source-item">
+              <div class="source-name">Realtor.ca</div>
+              <div class="source-count">96</div>
+              <div class="source-conv">4.2% converted</div>
+            </div>
+            <div class="source-item">
+              <div class="source-name">Direct link</div>
+              <div class="source-count">58</div>
+              <div class="source-conv">7.8% converted</div>
+            </div>
+            <div class="source-item">
+              <div class="source-name">Google Search</div>
+              <div class="source-count">46</div>
+              <div class="source-conv">3.1% converted</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- RIGHT COLUMN -->
+      <aside class="dash-right">
+
+        <!-- Leads this week -->
+        <div class="dash-card leads-card">
+          <div class="dash-card-head">
+            <div>
+              <h3>Leads This Week</h3>
+              <p class="dash-card-sub">Sorted by engagement score</p>
+            </div>
+            <a href="#" class="dash-link">See all</a>
+          </div>
+
+          <ul class="lead-list">
+            <li class="lead-row">
+              <div class="lead-tier tier-hot">HOT</div>
+              <div class="lead-body">
+                <div class="lead-name">Sarah C.</div>
+                <div class="lead-meta">
+                  <span>6:12 in tour</span>
+                  <span class="dot-sep">·</span>
+                  <span>Loved <b>Kitchen</b></span>
+                </div>
+                <div class="lead-score">Score 248</div>
+              </div>
+              <button class="lead-cta" aria-label="Contact">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+                </svg>
+              </button>
+            </li>
+            <li class="lead-row">
+              <div class="lead-tier tier-hot">HOT</div>
+              <div class="lead-body">
+                <div class="lead-name">Michael T.</div>
+                <div class="lead-meta">
+                  <span>5:48 in tour</span>
+                  <span class="dot-sep">·</span>
+                  <span>Loved <b>Living</b></span>
+                </div>
+                <div class="lead-score">Score 231</div>
+              </div>
+              <button class="lead-cta" aria-label="Contact">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+                </svg>
+              </button>
+            </li>
+            <li class="lead-row">
+              <div class="lead-tier tier-warm">WARM</div>
+              <div class="lead-body">
+                <div class="lead-name">Priya R.</div>
+                <div class="lead-meta">
+                  <span>3:14 in tour</span>
+                  <span class="dot-sep">·</span>
+                  <span>Loved <b>Primary Suite</b></span>
+                </div>
+                <div class="lead-score">Score 164</div>
+              </div>
+              <button class="lead-cta" aria-label="Contact">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+                </svg>
+              </button>
+            </li>
+            <li class="lead-row">
+              <div class="lead-tier tier-warm">WARM</div>
+              <div class="lead-body">
+                <div class="lead-name">Ethan L.</div>
+                <div class="lead-meta">
+                  <span>2:58 in tour</span>
+                  <span class="dot-sep">·</span>
+                  <span>Loved <b>Balcony</b></span>
+                </div>
+                <div class="lead-score">Score 142</div>
+              </div>
+              <button class="lead-cta" aria-label="Contact">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+                </svg>
+              </button>
+            </li>
+            <li class="lead-row">
+              <div class="lead-tier tier-cold">COLD</div>
+              <div class="lead-body">
+                <div class="lead-name">Julia N.</div>
+                <div class="lead-meta">
+                  <span>1:12 in tour</span>
+                  <span class="dot-sep">·</span>
+                  <span>Only <b>Kitchen</b></span>
+                </div>
+                <div class="lead-score">Score 78</div>
+              </div>
+              <button class="lead-cta" aria-label="Contact">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+                </svg>
+              </button>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Live session card - shows YOUR current session on the listing -->
+        <div class="dash-card live-card">
+          <div class="dash-card-head">
+            <div>
+              <h3>Your Current Session</h3>
+              <p class="dash-card-sub">Live from the listing page</p>
+            </div>
+            <span class="live-pill"><span class="live-dot"></span>Live</span>
+          </div>
+          <div class="live-body" id="live-body">
+            <div class="live-metric">
+              <div class="live-metric-value" id="live-time">—</div>
+              <div class="live-metric-label">Time in tour</div>
+            </div>
+            <div class="live-metric">
+              <div class="live-metric-value" id="live-zones">—</div>
+              <div class="live-metric-label">Zones clicked</div>
+            </div>
+            <div class="live-metric">
+              <div class="live-metric-value" id="live-score">—</div>
+              <div class="live-metric-label">Score</div>
+            </div>
+            <div class="live-metric">
+              <div class="live-metric-value" id="live-tier">—</div>
+              <div class="live-metric-label">Tier</div>
+            </div>
+          </div>
+          <div class="live-hint" id="live-hint">Open the listing in another tab and start exploring — this panel will update in real time.</div>
+        </div>
+
+        <!-- Zone insights teaser -->
+        <div class="dash-card teaser-card">
+          <h4>Insight</h4>
+          <p>Visitors who dwell 90+ seconds in the <b>Kitchen</b> are <b>3.2×</b> more likely to convert into a viewing request on this listing.</p>
+        </div>
+
+      </aside>
+
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-inner">
+      <div>
+        <div class="footer-brand">
+          <span class="brand-mark"><span class="sq"></span><span class="sq white"></span></span>
+          In Black &amp; White · Insights
+        </div>
+        <div class="footer-copy">© 2026 In Black &amp; White Real Estate Brokerage · Toronto, ON</div>
+      </div>
+      <nav class="footer-links">
+        <a href="index.html">Listing</a>
+        <a href="#">Leads</a>
+        <a href="#">Settings</a>
+      </nav>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Cross-tab live session read-out.
+  // The listing page writes its analytics snapshot to localStorage
+  // every second. This dashboard reads it back so the pitch can
+  // demo the flow: open the listing → interact → watch numbers
+  // rise on the CRM side.
+  const timeEl  = document.getElementById('live-time');
+  const zonesEl = document.getElementById('live-zones');
+  const scoreEl = document.getElementById('live-score');
+  const tierEl  = document.getElementById('live-tier');
+  const hintEl  = document.getElementById('live-hint');
+
+  function fmtTime(ms) {
+    const s = Math.max(0, Math.floor((ms || 0) / 1000));
+    return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+  }
+  function refresh() {
+    let snap = null;
+    try {
+      const raw = localStorage.getItem('bw_session_snapshot');
+      if (raw) snap = JSON.parse(raw);
+    } catch(_) {}
+    if (!snap || (Date.now() - (snap.updated_at || 0)) > 5000) {
+      timeEl.textContent = zonesEl.textContent = scoreEl.textContent = tierEl.textContent = '—';
+      tierEl.className = 'live-metric-value';
+      hintEl.style.display = 'block';
+      return;
+    }
+    timeEl.textContent  = fmtTime(snap.visible_ms);
+    zonesEl.textContent = String(snap.zone_clicks?.length || 0);
+    scoreEl.textContent = String(snap.score);
+    tierEl.textContent  = snap.tier.toUpperCase();
+    tierEl.className = 'live-metric-value tier-' + snap.tier;
+    hintEl.style.display = 'none';
+  }
+  setInterval(refresh, 500);
+  refresh();
+</script>
+
+</body>
+</html>

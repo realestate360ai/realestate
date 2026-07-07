@@ -1,0 +1,29 @@
+# macOS
+.DS_Store
+
+# Editor / IDE
+.vscode/
+.idea/
+*.swp
+
+# Local secrets / config overrides
+.env
+.env.local
+js/config.local.js
+
+# Splats — large binary assets, do NOT commit to git.
+# Host via Vercel Blob, S3, or reference the SuperSplat CDN.
+assets/splat/*.ply
+assets/splat/*.splat
+assets/splat/*.sog
+assets/splat/*.spz
+assets/splat/*.ksplat
+
+# Node (kept for future tooling)
+node_modules/
+npm-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Vercel
+.vercel/

@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Modern 2BR + Den in Yorkville · In Black & White Real Estate</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+    "@mkkellogg/gaussian-splats-3d": "https://cdn.jsdelivr.net/npm/@mkkellogg/gaussian-splats-3d@0.4.7/build/gaussian-splats-3d.module.js"
+  }
+}
+</script>
+</head>
+<body>
+
+<!-- ==========================================================
+     HEADER
+     ========================================================== -->
+<header class="site-header">
+  <div class="container">
+    <div class="header-inner">
+      <a href="#" class="brand">
+        <span class="brand-mark">
+          <span class="sq"></span>
+          <span class="sq white"></span>
+        </span>
+        In Black &amp; White
+      </a>
+
+      <nav class="nav-primary">
+        <a href="#">Home</a>
+        <a href="#" class="active">Listings</a>
+        <a href="#">Sell</a>
+        <a href="#">About</a>
+        <a href="#">Contact</a>
+      </nav>
+
+      <div class="header-actions">
+        <div class="header-phone">
+          <div class="phone-icon">
+            <svg viewBox="0 0 24 24" fill="none" width="16" height="16">
+              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <div>
+            <div style="font-size: 11px; color: var(--muted); letter-spacing: 0.04em; text-transform: uppercase;">Call us</div>
+            <div>416 877 2711</div>
+          </div>
+        </div>
+        <a href="#" class="btn-header">Book a Viewing</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ==========================================================
+     BREADCRUMB
+     ========================================================== -->
+<div class="breadcrumb-area">
+  <div class="container">
+    <div class="breadcrumb-inner">
+      <div class="breadcrumb-title">
+        <h2>Property Details</h2>
+        <p>Explore this listing with our new photoreal 3D tour</p>
+      </div>
+      <nav class="breadcrumb-list">
+        <a href="#">Home</a>
+        <span class="sep">/</span>
+        <a href="#">Listings</a>
+        <span class="sep">/</span>
+        <span class="current">Yorkville, Toronto</span>
+      </nav>
+    </div>
+  </div>
+</div>
+
+<!-- ==========================================================
+     HERO — 3D VIRTUAL TOUR VIEWER
+     ========================================================== -->
+<section class="tour-hero">
+  <div class="container">
+    <div class="tour-viewer" id="tour-viewer">
+      <!-- WebGL canvas mounts here when the tour starts -->
+      <div class="viewer-mount" id="viewer-mount"></div>
+
+      <div class="viewer-badges">
+        <span class="viewer-badge live"><span class="dot"></span> Photoreal 3D Tour</span>
+        <span class="viewer-badge">Powered by Gaussian Splatting</span>
+      </div>
+
+      <div class="viewer-center" id="viewer-center">
+        <button class="viewer-play" id="viewer-play" aria-label="Start virtual tour">
+          <svg viewBox="0 0 24 24" fill="currentColor">
+            <path d="M8 5v14l11-7z"/>
+          </svg>
+        </button>
+        <div class="viewer-headline">Walk through the entire home</div>
+        <div class="viewer-sub">Every room, every angle. No app needed — right in your browser.</div>
+      </div>
+
+      <!-- Loading overlay shown while the splat downloads -->
+      <div class="viewer-loader" id="viewer-loader" hidden>
+        <div class="loader-inner">
+          <div class="loader-title">Loading the tour…</div>
+          <div class="loader-bar"><div class="loader-fill" id="loader-fill"></div></div>
+          <div class="loader-caption" id="loader-caption">Streaming 3D scene · 0%</div>
+        </div>
+      </div>
+
+      <div class="viewer-watermark">
+        <span class="brand-mark"><span class="sq"></span><span class="sq white"></span></span>
+        In Black &amp; White · BW-YV-0142
+      </div>
+
+      <!-- Native SuperSplat controls (Walk/Dollhouse/etc.) come inside
+           the iframe. In the self-host path this bar hosts custom modes;
+           kept in HTML but hidden until the self-host viewer is re-enabled. -->
+    </div>
+  </div>
+</section>
+
+<!-- ==========================================================
+     PROPERTY HEAD
+     ========================================================== -->
+<section class="property-head">
+  <div class="container">
+    <div class="property-head-inner">
+      <div class="property-head-left">
+        <div class="property-badges">
+          <span class="badge featured">Featured</span>
+          <span class="badge sale">For Sale</span>
+          <span class="badge new-scan">New 3D Scan</span>
+        </div>
+        <h1>Modern 2BR + Den in Yorkville</h1>
+        <div class="property-location">
+          <svg viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 0 1 0-5 2.5 2.5 0 0 1 0 5z"/>
+          </svg>
+          155 Yorkville Ave, Toronto, ON M5R 1C4
+        </div>
+      </div>
+      <div class="property-head-right">
+        <div class="property-price">
+          <span class="currency">CAD</span>$1,285,000
+        </div>
+        <div class="property-price-note">Est. mortgage $5,240/mo</div>
+      </div>
+    </div>
+
+    <div class="quick-specs">
+      <div class="spec">
+        <div class="spec-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 12v7a1 1 0 0 0 1 1h16a1 1 0 0 0 1-1v-7M3 12l9-7 9 7M3 12h18"/>
+          </svg>
+        </div>
+        <div>
+          <div class="spec-value">2 + Den</div>
+          <div class="spec-label">Bedrooms</div>
+        </div>
+      </div>
+      <div class="spec">
+        <div class="spec-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M9 6V4a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M4 10h16v6a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4v-6zM6 20l-1 2M18 20l1 2"/>
+          </svg>
+        </div>
+        <div>
+          <div class="spec-value">2</div>
+          <div class="spec-label">Bathrooms</div>
+        </div>
+      </div>
+      <div class="spec">
+        <div class="spec-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 3h18v18H3zM3 9h18M9 3v18"/>
+          </svg>
+        </div>
+        <div>
+          <div class="spec-value">985 sqft</div>
+          <div class="spec-label">Interior area</div>
+        </div>
+      </div>
+      <div class="spec">
+        <div class="spec-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M5 11h14M6 11V7a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v4M4 19h16l-1-8H5l-1 8zM7 15h2M15 15h2"/>
+          </svg>
+        </div>
+        <div>
+          <div class="spec-value">1 Space</div>
+          <div class="spec-label">Parking</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==========================================================
+     MAIN CONTENT + SIDEBAR
+     ========================================================== -->
+<section class="details-area">
+  <div class="container">
+    <div class="details-grid">
+
+      <!-- ============= LEFT: DETAILS ============= -->
+      <div>
+
+        <!-- Description -->
+        <div class="section">
+          <h3 class="section-title">Description</h3>
+          <p>A rare corner suite in the heart of Yorkville, with unobstructed east and north-facing views over one of Toronto's most iconic neighborhoods. Floor-to-ceiling windows flood the open-concept living and dining area with natural light, and the modern chef's kitchen features integrated Miele appliances, a waterfall quartz island, and custom cabinetry.</p>
+          <p>The primary suite includes a walk-in closet and a spa-inspired 5-piece ensuite. A versatile den works perfectly as a home office, nursery, or guest space. Building amenities include 24-hour concierge, rooftop terrace with grills, fitness studio, and guest suites — walking distance to Whole Foods, the ROM, subway, and the best of Bloor Street shopping.</p>
+        </div>
+
+        <!-- Property Detail List -->
+        <div class="section">
+          <h3 class="section-title">Property Details</h3>
+          <div class="info-list">
+            <div class="info-list-item"><label>Property ID</label><span>BW-YV-0142</span></div>
+            <div class="info-list-item"><label>Property Type</label><span>Condo Apartment</span></div>
+            <div class="info-list-item"><label>Interior Area</label><span>985 sqft</span></div>
+            <div class="info-list-item"><label>Balcony</label><span>112 sqft</span></div>
+            <div class="info-list-item"><label>Bedrooms</label><span>2 + Den</span></div>
+            <div class="info-list-item"><label>Bathrooms</label><span>2</span></div>
+            <div class="info-list-item"><label>Year Built</label><span>2019</span></div>
+            <div class="info-list-item"><label>Floor / Exposure</label><span>18 of 32 · NE</span></div>
+            <div class="info-list-item"><label>Parking</label><span>1 Underground</span></div>
+            <div class="info-list-item"><label>Locker</label><span>Owned</span></div>
+            <div class="info-list-item"><label>Maintenance Fees</label><span>$742/mo</span></div>
+            <div class="info-list-item"><label>Property Tax (2025)</label><span>$4,318/yr</span></div>
+          </div>
+        </div>
+
+        <!-- Rooms / features -->
+        <div class="section">
+          <h3 class="section-title">Rooms &amp; Features</h3>
+          <div class="rooms-grid">
+            <div class="room-card">
+              <div class="room-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M3 12v7a1 1 0 0 0 1 1h16a1 1 0 0 0 1-1v-7M3 12l9-7 9 7M3 12h18"/>
+                </svg>
+              </div>
+              <div>
+                <h6>Living Room</h6>
+                <small>18 × 13 ft</small>
+              </div>
+            </div>
+            <div class="room-card">
+              <div class="room-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M4 5h16v14H4zM4 9h16M8 5v4M16 5v4M12 13v6"/>
+                </svg>
+              </div>
+              <div>
+                <h6>Kitchen</h6>
+                <small>12 × 10 ft</small>
+              </div>
+            </div>
+            <div class="room-card">
+              <div class="room-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M4 12h16v6H4zM6 12V8a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v4M5 18v2M19 18v2M8 12v-1h8v1"/>
+                </svg>
+              </div>
+              <div>
+                <h6>Primary Bedroom</h6>
+                <small>14 × 12 ft</small>
+              </div>
+            </div>
+            <div class="room-card">
+              <div class="room-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M4 12h16v6H4zM6 12V9a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v3M5 18v2M19 18v2"/>
+                </svg>
+              </div>
+              <div>
+                <h6>Second Bedroom</h6>
+                <small>11 × 10 ft</small>
+              </div>
+            </div>
+            <div class="room-card">
+              <div class="room-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="4" y="4" width="16" height="16" rx="2"/>
+                  <path d="M9 12h6M12 9v6"/>
+                </svg>
+              </div>
+              <div>
+                <h6>Den / Office</h6>
+                <small>9 × 8 ft</small>
+              </div>
+            </div>
+            <div class="room-card">
+              <div class="room-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M9 6V4a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M4 10h16v6a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4v-6z"/>
+                </svg>
+              </div>
+              <div>
+                <h6>Primary Ensuite</h6>
+                <small>5-piece</small>
+              </div>
+            </div>
+            <div class="room-card">
+              <div class="room-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M4 10h16v6a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4v-6z"/>
+                  <path d="M9 6h6"/>
+                </svg>
+              </div>
+              <div>
+                <h6>Guest Bathroom</h6>
+                <small>3-piece</small>
+              </div>
+            </div>
+            <div class="room-card">
+              <div class="room-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M3 21h18M3 10h18M5 10v11M19 10v11M8 14h2M14 14h2M8 18h2M14 18h2M12 3l9 7H3l9-7z"/>
+                </svg>
+              </div>
+              <div>
+                <h6>Balcony</h6>
+                <small>112 sqft · NE view</small>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Photo Gallery -->
+        <div class="section">
+          <h3 class="section-title">Gallery</h3>
+          <div class="gallery">
+            <div class="gallery-item wide">
+              <div class="gallery-swatch gsw-1"><span>Living &amp; Kitchen</span></div>
+            </div>
+            <div class="gallery-item">
+              <div class="gallery-swatch gsw-2"><span>Primary Suite</span></div>
+            </div>
+            <div class="gallery-item">
+              <div class="gallery-swatch gsw-3"><span>Balcony View</span></div>
+            </div>
+            <div class="gallery-item">
+              <div class="gallery-swatch gsw-4"><span>Kitchen Island</span></div>
+            </div>
+            <div class="gallery-item">
+              <div class="gallery-swatch gsw-5"><span>Ensuite</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Amenities -->
+        <div class="section">
+          <h3 class="section-title">Building Amenities</h3>
+          <div class="amenities">
+            <div class="amenity"><span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12l5 5L20 7"/></svg></span> 24/7 Concierge</div>
+            <div class="amenity"><span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12l5 5L20 7"/></svg></span> Fitness Studio</div>
+            <div class="amenity"><span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12l5 5L20 7"/></svg></span> Rooftop Terrace</div>
+            <div class="amenity"><span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12l5 5L20 7"/></svg></span> Guest Suites</div>
+            <div class="amenity"><span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12l5 5L20 7"/></svg></span> Party Room</div>
+            <div class="amenity"><span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12l5 5L20 7"/></svg></span> Yoga Studio</div>
+            <div class="amenity"><span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12l5 5L20 7"/></svg></span> Pet Wash Station</div>
+            <div class="amenity"><span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12l5 5L20 7"/></svg></span> Bike Storage</div>
+            <div class="amenity"><span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12l5 5L20 7"/></svg></span> EV Parking</div>
+            <div class="amenity"><span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12l5 5L20 7"/></svg></span> Secure Package Room</div>
+            <div class="amenity"><span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12l5 5L20 7"/></svg></span> Visitor Parking</div>
+            <div class="amenity"><span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12l5 5L20 7"/></svg></span> High-Speed Internet</div>
+          </div>
+        </div>
+
+        <!-- Explore by zone — the differentiator hint -->
+        <div class="section">
+          <div class="zone-highlights">
+            <h4>Explore by Zone</h4>
+            <p class="zone-sub">Jump straight into any area of the home from the 3D tour.</p>
+            <div class="zone-list">
+              <button class="zone-item">
+                <span><span class="zone-dot"></span><span class="zone-name">Living &amp; Dining</span></span>
+                <span class="zone-count">Open concept</span>
+              </button>
+              <button class="zone-item">
+                <span><span class="zone-dot"></span><span class="zone-name">Kitchen</span></span>
+                <span class="zone-count">Miele appliances</span>
+              </button>
+              <button class="zone-item">
+                <span><span class="zone-dot"></span><span class="zone-name">Primary Suite</span></span>
+                <span class="zone-count">Walk-in closet</span>
+              </button>
+              <button class="zone-item">
+                <span><span class="zone-dot"></span><span class="zone-name">Second Bedroom</span></span>
+                <span class="zone-count">Ideal for guests</span>
+              </button>
+              <button class="zone-item">
+                <span><span class="zone-dot"></span><span class="zone-name">Den / Office</span></span>
+                <span class="zone-count">Work from home</span>
+              </button>
+              <button class="zone-item">
+                <span><span class="zone-dot"></span><span class="zone-name">Balcony</span></span>
+                <span class="zone-count">NE exposure</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Location -->
+        <div class="section">
+          <h3 class="section-title">Location</h3>
+          <div class="map-placeholder">
+            <div class="map-pin">
+              <span class="pin-label">155 Yorkville Ave</span>
+              <span class="pin-marker">
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 0 1 0-5 2.5 2.5 0 0 1 0 5z"/>
+                </svg>
+              </span>
+            </div>
+          </div>
+          <p style="margin-top: 14px; font-size: 13px; color: var(--muted);">Steps from Yorkville subway station, Whole Foods, and the ROM.</p>
+        </div>
+
+      </div>
+
+      <!-- ============= RIGHT: SIDEBAR ============= -->
+      <aside class="sidebar">
+
+        <!-- Agent Card -->
+        <div class="sidebar-card agent-card">
+          <div class="agent-avatar">AM</div>
+          <div class="agent-name">Alvaro Mallarino</div>
+          <div class="agent-role">Broker · Team Lead</div>
+          <div class="agent-credentials">
+            <strong>MBA · CFA</strong><br>
+            Top 5% Realtor in Canada<br>
+            20+ years in the GTA
+          </div>
+          <div class="agent-actions">
+            <a href="#" class="btn btn-primary">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>
+              </svg>
+              Book a Viewing
+            </a>
+            <a href="#" class="btn btn-outline">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><path d="M22 6l-10 7L2 6"/>
+              </svg>
+              Send a Message
+            </a>
+            <a href="tel:+14168772711" class="btn btn-dark">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+              </svg>
+              416 877 2711
+            </a>
+          </div>
+        </div>
+
+        <!-- Engagement teaser + live session read-out -->
+        <div class="engagement-card">
+          <h5>Visitor Insights</h5>
+          <div class="stat-big">4:32</div>
+          <div class="stat-cap">Average time exploring this home in the 3D tour</div>
+          <div class="live-session" id="live-session">
+            <div class="live-row">
+              <span class="live-dot"></span>
+              <span>Your session</span>
+              <span class="live-tier" id="live-tier">cold</span>
+            </div>
+            <div class="live-meta">
+              <span id="live-time">0:00</span> ·
+              <span id="live-zones">0 zones</span> ·
+              <span id="live-score">score 0</span>
+            </div>
+            <a class="live-link" href="dashboard.html">Open agent dashboard →</a>
+          </div>
+        </div>
+
+        <!-- Similar properties -->
+        <div class="sidebar-card">
+          <h4>Similar Homes with 3D Tours</h4>
+          <a href="#" class="mini-property">
+            <div class="mini-thumb t1">
+              <span class="tour-tag">3D TOUR</span>
+            </div>
+            <div class="mini-info">
+              <div class="mini-title">1BR + Den, Liberty Village</div>
+              <div class="mini-loc">Toronto, ON</div>
+              <div class="mini-price">CAD $698,000</div>
+            </div>
+          </a>
+          <a href="#" class="mini-property">
+            <div class="mini-thumb t2">
+              <span class="tour-tag">3D TOUR</span>
+            </div>
+            <div class="mini-info">
+              <div class="mini-title">3BR Townhome, Leslieville</div>
+              <div class="mini-loc">Toronto, ON</div>
+              <div class="mini-price">CAD $1,175,000</div>
+            </div>
+          </a>
+          <a href="#" class="mini-property">
+            <div class="mini-thumb t3">
+              <span class="tour-tag">3D TOUR</span>
+            </div>
+            <div class="mini-info">
+              <div class="mini-title">2BR Loft, King West</div>
+              <div class="mini-loc">Toronto, ON</div>
+              <div class="mini-price">CAD $945,000</div>
+            </div>
+          </a>
+        </div>
+
+      </aside>
+
+    </div>
+  </div>
+</section>
+
+<!-- ==========================================================
+     FOOTER
+     ========================================================== -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-inner">
+      <div>
+        <div class="footer-brand">
+          <span class="brand-mark"><span class="sq"></span><span class="sq white"></span></span>
+          In Black &amp; White Real Estate
+        </div>
+        <div class="footer-copy">© 2026 In Black &amp; White Real Estate Brokerage · Toronto, ON</div>
+      </div>
+      <nav class="footer-links">
+        <a href="#">Listings</a>
+        <a href="#">Sell</a>
+        <a href="#">About</a>
+        <a href="#">Contact</a>
+        <a href="#">Privacy</a>
+      </nav>
+    </div>
+  </div>
+</footer>
+
+<!-- ============================================================
+     Tour boot (Path B: SuperSplat iframe embed)
+     Loads the tour lazily on click to avoid blowing the first-paint
+     budget and to keep the play-button UX as the intentional entry.
+
+     To switch to Path A (self-hosted PlayCanvas/SuperSplat with
+     in-splat analytics), replace the body of the click handler with
+     the block at the bottom of this file (commented out) and drop
+     the .ply into assets/splat/.
+     ============================================================ -->
+<script type="module">
+  import { analytics } from './js/analytics.js';
+
+  const TOUR_URL   = 'https://superspl.at/s?id=91c1e47e';
+  const playBtn    = document.getElementById('viewer-play');
+  const centerEl   = document.getElementById('viewer-center');
+  const loaderEl   = document.getElementById('viewer-loader');
+  const loaderFill = document.getElementById('loader-fill');
+  const loaderCap  = document.getElementById('loader-caption');
+  const mountEl    = document.getElementById('viewer-mount');
+  const viewerEl   = document.getElementById('tour-viewer');
+
+  playBtn.addEventListener('click', () => {
+    // Hide the poster (play button + headline) and reveal the iframe.
+    // The SuperSplat page has its own progress indicator inside the
+    // iframe, so we do NOT overlay our own loader — that would just
+    // sit blocking the tour until the .ply inside finishes.
+    centerEl.hidden = true;
+    viewerEl.classList.add('is-live');
+
+    const iframe = document.createElement('iframe');
+    iframe.src = TOUR_URL;
+    iframe.title = 'Property 3D Tour';
+    iframe.allow = 'fullscreen; xr-spatial-tracking; accelerometer; gyroscope';
+    iframe.setAttribute('allowfullscreen', '');
+    iframe.style.cssText = 'width:100%;height:100%;border:0;display:block;';
+    iframe.addEventListener('load', () => analytics.track('tour_ready'));
+
+    mountEl.appendChild(iframe);
+    analytics.track('tour_start');
+  });
+
+  // Wire "Explore by Zone" buttons — inside the iframe we can't
+  // teleport the camera, but the click itself is a strong signal
+  // of what the visitor cares about.
+  document.querySelectorAll('.zone-item').forEach(el => {
+    el.addEventListener('click', () => {
+      const zone = el.querySelector('.zone-name')?.textContent?.trim() || 'unknown';
+      analytics.track('zone_click', { zone });
+    });
+  });
+
+  // Boot analytics session
+  analytics.init({ propertyId: 'BW-YV-0142', viewerEl });
+
+  // Live session read-out — updates the small block in the
+  // engagement card so the pitch can point at it and say
+  // "look at the score climb as you explore".
+  const liveTime  = document.getElementById('live-time');
+  const liveZones = document.getElementById('live-zones');
+  const liveScore = document.getElementById('live-score');
+  const liveTier  = document.getElementById('live-tier');
+  function fmtTime(ms) {
+    const s = Math.floor(ms / 1000);
+    return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+  }
+  setInterval(() => {
+    const s = analytics.snapshot();
+    if (liveTime)  liveTime.textContent  = fmtTime(s.visible_ms);
+    if (liveZones) liveZones.textContent = `${s.zone_clicks.length} zone${s.zone_clicks.length === 1 ? '' : 's'}`;
+    if (liveScore) liveScore.textContent = `score ${s.score}`;
+    if (liveTier)  { liveTier.textContent = s.tier; liveTier.className = 'live-tier tier-' + s.tier; }
+  }, 500);
+</script>
+
+<!-- ============================================================
+     Path A (self-host) starter — kept for the production version.
+     Uncomment when a .ply is available at assets/splat/scene.splat.
+
+     import { startTour } from './js/viewer.js';
+     playBtn.addEventListener('click', async () => {
+       centerEl.hidden = true; loaderEl.hidden = false;
+       viewerEl.classList.add('is-loading');
+       await startTour({
+         mountEl,
+         onProgress: (pct) => { ... },
+         onReady:    () => { ... },
+         onError:    (err) => { ... },
+       });
+     });
+     ============================================================ -->
+
+</body>
+</html>
